@@ -100,7 +100,7 @@
  <main>
  <section id="page-home">
   <div class="grid"><div class="stat income"><div class="stat-top"><div class="label">إجمالي الإيرادات</div><span class="stat-icon">💵</span></div><strong id="totalIncome">0.00 ج.م</strong></div><div class="stat expense"><div class="stat-top"><div class="label">إجمالي المصروفات</div><span class="stat-icon">🧾</span></div><strong id="totalExpense">0.00 ج.م</strong></div><div class="stat balance"><div class="stat-top"><div class="label">المتبقي</div><span class="stat-icon">🐷</span></div><strong id="balance">0.00 ج.م</strong></div></div>
-  <div class="section"><div class="section-head"><h2>إضافة حركة جديدة</h2><span class="pill">تتزامن تلقائياً</span></div>
+  <div class="section home-entry"><div class="section-head"><h2>إضافة حركة جديدة</h2><span class="pill">تتزامن تلقائياً</span></div>
    <div class="formgrid"><div class="field"><label>نوع الحركة</label><select id="txType"><option value="expense">مصروف</option><option value="income">إيراد</option></select></div><div class="field"><label>المبلغ بالجنيه</label><input id="txAmount" type="number" min="0.01" step="0.01" placeholder="مثال: 250"></div><div class="field"><label>التصنيف</label><select id="txCategory"></select></div><div class="field"><label>التاريخ</label><input id="txDate" type="date"></div></div>
    <div class="field"><label>البيان / التفاصيل</label><input id="txDescription" placeholder="مثال: مشتريات السوبر ماركت"></div><div class="field"><label>من قام بالتسجيل</label><select id="txPerson"><option value="محمد">محمد</option><option value="سارة">سارة</option></select></div>
    <div class="actions"><button class="btn" id="saveTx">حفظ الحركة</button><button class="btn secondary hidden" id="cancelEdit">إلغاء التعديل</button></div><p class="muted" id="syncState">متصل بقاعدة البيانات عند تسجيل الدخول</p>
@@ -174,3 +174,18 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
 initFirebase();
 </script>
 </body></html>
+<style>
+/* الصفحة الرئيسية: بطاقة إضافة حركة أكثر إحكاماً مع ظلال أوضح */
+#page-home .home-entry{padding:12px 14px;border:1px solid #e4eee8;background:linear-gradient(145deg,#ffffff 0%,#f9fdfb 100%);box-shadow:0 10px 28px #234d3b18,0 3px 8px #234d3b0d}
+#page-home .home-entry .section-head{margin-bottom:9px}
+#page-home .home-entry .section-head h2{font-size:15px}
+#page-home .home-entry .formgrid{gap:7px 9px}
+#page-home .home-entry .field{gap:5px;margin-bottom:8px}
+#page-home .home-entry .field label{font-size:12px}
+#page-home .home-entry .field input,#page-home .home-entry .field select{padding:9px 10px;border-radius:10px;box-shadow:inset 0 1px 3px #234d3b08,0 2px 5px #234d3b0b;background:#fff}
+#page-home .home-entry .field input:focus,#page-home .home-entry .field select:focus{box-shadow:0 0 0 3px #24966b1a,0 3px 9px #234d3b12}
+#page-home .home-entry .actions .btn{padding:9px 14px;border-radius:10px;box-shadow:0 5px 12px #24966b30,0 2px 4px #234d3b12}
+#page-home .home-entry .actions .btn.secondary{box-shadow:0 4px 10px #234d3b14}
+#page-home .home-entry #syncState{margin:8px 0 0;font-size:11px}
+@media(max-width:520px){#page-home .home-entry{padding:10px 11px}#page-home .home-entry .formgrid{gap:6px}#page-home .home-entry .field input,#page-home .home-entry .field select{padding:8px;font-size:14px}}
+</style>

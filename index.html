@@ -142,6 +142,17 @@
 .nav-home{background:linear-gradient(145deg,#bff3d6,#62d49b)}.nav-transactions{background:linear-gradient(145deg,#cce5ff,#79b8ff)}.nav-reports{background:linear-gradient(145deg,#e8d7ff,#b993f3)}.nav-shopping{background:linear-gradient(145deg,#ffe7b3,#ffbd58)}.nav-settings{background:linear-gradient(145deg,#ffd5df,#fa91ad)}
 @media(min-width:700px){.bottom-tabs{min-height:90px}.bottom-tabs .tab{min-height:76px}.nav-icon{width:52px;height:52px;min-width:52px;font-size:27px}.bottom-tabs .tab.active .nav-icon{width:62px;height:62px;min-width:62px;font-size:31px}.bottom-tabs .tab>span:last-child{font-size:11px}}
 
+
+/* v23: شريط سفلي مدمج وأيقونات أصغر */
+.bottom-tabs{min-height:54px!important;padding:4px 8px calc(4px + env(safe-area-inset-bottom))!important;gap:2px!important}
+.bottom-tabs .tab{min-height:44px!important;gap:2px!important;padding:1px!important}
+.nav-icon{width:30px!important;height:30px!important;min-width:30px!important;font-size:16px!important;border-width:1.5px!important;box-shadow:0 3px 7px #244b3a26,0 1px 2px #244b3a14,inset 0 1px 2px #ffffffd9!important}
+.bottom-tabs .tab.active{transform:none!important}
+.bottom-tabs .tab.active .nav-icon{width:36px!important;height:36px!important;min-width:36px!important;font-size:19px!important;transform:translateY(-2px)!important;border-width:2px!important;box-shadow:0 5px 10px #174b3540,0 2px 4px #174b3525,inset 0 1px 2px #ffffffed!important}
+.bottom-tabs .tab:active .nav-icon,.bottom-tabs .tab.active:active .nav-icon{transform:scale(1.08)!important}
+.bottom-tabs .tab>span:last-child{font-size:9px!important;line-height:1!important}
+@media(min-width:700px){.bottom-tabs{min-height:58px!important}.bottom-tabs .tab{min-height:48px!important}.nav-icon{width:32px!important;height:32px!important;min-width:32px!important;font-size:17px!important}.bottom-tabs .tab.active .nav-icon{width:38px!important;height:38px!important;min-width:38px!important;font-size:20px!important}.bottom-tabs .tab>span:last-child{font-size:9px!important}}
+
 </style>
 </head>
 <body>
@@ -287,5 +298,16 @@ initFirebase();
 .bottom-tabs .tab>span:last-child{font-size:10px;line-height:1.1;white-space:nowrap}
 .nav-home{background:linear-gradient(145deg,#bff3d6,#62d49b)}.nav-transactions{background:linear-gradient(145deg,#cce5ff,#79b8ff)}.nav-reports{background:linear-gradient(145deg,#e8d7ff,#b993f3)}.nav-shopping{background:linear-gradient(145deg,#ffe7b3,#ffbd58)}.nav-settings{background:linear-gradient(145deg,#ffd5df,#fa91ad)}
 @media(min-width:700px){.bottom-tabs{min-height:90px}.bottom-tabs .tab{min-height:76px}.nav-icon{width:52px;height:52px;min-width:52px;font-size:27px}.bottom-tabs .tab.active .nav-icon{width:62px;height:62px;min-width:62px;font-size:31px}.bottom-tabs .tab>span:last-child{font-size:11px}}
+
+
+/* v23: شريط سفلي مدمج وأيقونات أصغر */
+.bottom-tabs{min-height:54px!important;padding:4px 8px calc(4px + env(safe-area-inset-bottom))!important;gap:2px!important}
+.bottom-tabs .tab{min-height:44px!important;gap:2px!important;padding:1px!important}
+.nav-icon{width:30px!important;height:30px!important;min-width:30px!important;font-size:16px!important;border-width:1.5px!important;box-shadow:0 3px 7px #244b3a26,0 1px 2px #244b3a14,inset 0 1px 2px #ffffffd9!important}
+.bottom-tabs .tab.active{transform:none!important}
+.bottom-tabs .tab.active .nav-icon{width:36px!important;height:36px!important;min-width:36px!important;font-size:19px!important;transform:translateY(-2px)!important;border-width:2px!important;box-shadow:0 5px 10px #174b3540,0 2px 4px #174b3525,inset 0 1px 2px #ffffffed!important}
+.bottom-tabs .tab:active .nav-icon,.bottom-tabs .tab.active:active .nav-icon{transform:scale(1.08)!important}
+.bottom-tabs .tab>span:last-child{font-size:9px!important;line-height:1!important}
+@media(min-width:700px){.bottom-tabs{min-height:58px!important}.bottom-tabs .tab{min-height:48px!important}.nav-icon{width:32px!important;height:32px!important;min-width:32px!important;font-size:17px!important}.bottom-tabs .tab.active .nav-icon{width:38px!important;height:38px!important;min-width:38px!important;font-size:20px!important}.bottom-tabs .tab>span:last-child{font-size:9px!important}}
 
 </style>

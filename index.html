@@ -320,4 +320,17 @@ initFirebase();
 .bottom-tabs .tab:active .nav-icon,.bottom-tabs .tab.active:active .nav-icon{transform:translateY(-5px) scale(1.22)!important;box-shadow:0 0 0 4px #24966b38,0 14px 27px #174b357a,0 6px 12px #174b3550,inset 0 2px 4px #ffffff!important}
 .bottom-tabs .tab.active>span:last-child{font-weight:900!important;color:#126b49!important}
 @media(min-width:700px){.bottom-tabs .tab.active .nav-icon{width:48px!important;height:48px!important;min-width:48px!important;font-size:25px!important}}
+
+/* v25: شريط نحيف مع زر نشط دائري كبير بحركة Fade Up */
+.bottom-tabs{min-height:50px!important;padding:3px 8px calc(3px + env(safe-area-inset-bottom))!important;gap:2px!important;overflow:visible!important;align-items:center!important}
+.bottom-tabs .tab{min-height:42px!important;gap:1px!important;padding:0 1px!important;overflow:visible!important;position:relative!important;z-index:1;transform:none!important}
+.bottom-tabs .tab .nav-icon{width:29px!important;height:29px!important;min-width:29px!important;border-radius:50%!important;font-size:16px!important;border:1.5px solid rgba(255,255,255,.96)!important;box-shadow:0 2px 5px #244b3a20,inset 0 1px 2px #ffffffd9!important;transform:translateY(0) scale(1)!important;transition:width .28s ease,height .28s ease,font-size .28s ease,transform .32s cubic-bezier(.2,.85,.25,1),box-shadow .28s ease,filter .28s ease!important}
+.bottom-tabs .tab.active{z-index:5!important;background:transparent!important;box-shadow:none!important;color:#126b49!important;font-weight:900!important}
+.bottom-tabs .tab.active .nav-icon{width:49px!important;height:49px!important;min-width:49px!important;font-size:26px!important;transform:translateY(-10px) scale(1.06)!important;border:2.5px solid #fff!important;box-shadow:0 0 0 3px #24966b2b,0 10px 22px #174b3570,0 4px 9px #174b3545,inset 0 2px 4px #ffffff!important;filter:saturate(1.25) brightness(1.04)!important;animation:navFadeUp .42s cubic-bezier(.18,.8,.25,1) both}
+@keyframes navFadeUp{0%{opacity:.25;transform:translateY(9px) scale(.72);filter:blur(1px)}65%{opacity:1;transform:translateY(-13px) scale(1.12);filter:blur(0)}100%{opacity:1;transform:translateY(-10px) scale(1.06);filter:blur(0)}}
+.bottom-tabs .tab:active .nav-icon{transform:translateY(-8px) scale(1.14)!important;box-shadow:0 0 0 4px #24966b38,0 13px 25px #174b357a,0 5px 11px #174b3550,inset 0 2px 4px #fff!important}
+.bottom-tabs .tab>span:last-child{font-size:8.5px!important;line-height:1!important;white-space:nowrap}
+@media(min-width:700px){.bottom-tabs{min-height:54px!important}.bottom-tabs .tab{min-height:46px!important}.bottom-tabs .tab .nav-icon{width:31px!important;height:31px!important;min-width:31px!important;font-size:17px!important}.bottom-tabs .tab.active .nav-icon{width:52px!important;height:52px!important;min-width:52px!important;font-size:27px!important}}
+@media(prefers-reduced-motion:reduce){.bottom-tabs .tab .nav-icon{animation:none!important;transition:none!important}}
+
 </style>

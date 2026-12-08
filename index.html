@@ -386,4 +386,51 @@ nav.tabs .tab.active{color:#1c8f2c}nav.tabs .tab.active i{outline:3px solid #fff
   #page-home .bbox{padding:5px 3px}
 }
 
+
+/* v23: inline summary values, branch icon above title, compact animated navigation */
+#page-home .bpill{min-height:54px;padding:6px 14px}
+#page-home .bpill>div{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0}
+#page-home .bpill small{display:inline-block;white-space:nowrap;font-size:12px}
+#page-home .bpill strong{display:inline-block;margin:0!important;font-size:20px;white-space:nowrap;line-height:1.15}
+#page-home .bpill .bi{flex:0 0 auto}
+#page-home .bcard{display:flex;flex-direction:column;align-items:stretch;padding-top:8px}
+#page-home .bbadge{position:relative;top:auto;left:auto;transform:none;margin:-12px auto 4px;flex:0 0 auto}
+#page-home .bcard h3{margin:0 0 4px;text-align:center}
+#page-home .bper{align-self:center}
+@media(max-width:640px){
+  #page-home .bpill{min-height:51px;padding:5px 12px}
+  #page-home .bpill small{font-size:clamp(9px,2.7vw,11px)}
+  #page-home .bpill strong{font-size:clamp(13px,4vw,18px)}
+  #page-home .bcard{padding-top:7px}
+  #page-home .bbadge{margin:-11px auto 4px;width:34px;height:34px;font-size:19px}
+  #page-home .bcard h3{font-size:clamp(11px,3vw,13px);margin-bottom:4px}
+  nav.tabs{gap:2px;padding:4px 6px calc(6px + env(safe-area-inset-bottom));border-radius:21px 21px 0 0}
+  nav.tabs .tab{gap:2px;padding:1px 0;font-size:10px;line-height:1.15;transition:transform .22s ease}
+  nav.tabs .tab i{width:33px;height:33px;border-radius:50%;font-size:17px;margin-top:0;transition:transform .38s cubic-bezier(.2,1.7,.45,1),box-shadow .25s ease,filter .25s ease}
+  nav.tabs .tab:nth-child(3) i{width:43px;height:43px;font-size:22px;margin-top:-12px;border-width:2px}
+  nav.tabs .tab:nth-child(3){padding-top:0}
+  nav.tabs .tab.active i{outline-width:2px}
+  nav.tabs .tab:active{transform:scale(.94)}
+  nav.tabs .tab:active i{animation:navPressPop .48s cubic-bezier(.18,1.6,.38,1) both}
+  nav.tabs .tab.active:not(:active) i{transform:scale(1.07)}
+}
+@keyframes navPressPop{
+  0%{transform:scale(1) rotate(0)}
+  38%{transform:scale(1.34) rotate(-9deg);filter:brightness(1.16) drop-shadow(0 5px 7px #18233c66)}
+  70%{transform:scale(.94) rotate(4deg)}
+  100%{transform:scale(1.08) rotate(0)}
+}
+@media(max-width:380px){
+  #page-home .bpill{padding:4px 9px}
+  #page-home .bpill small{font-size:9px}
+  #page-home .bpill strong{font-size:13px}
+  nav.tabs .tab{font-size:9px}
+  nav.tabs .tab i{width:30px;height:30px;font-size:16px}
+  nav.tabs .tab:nth-child(3) i{width:40px;height:40px;font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  nav.tabs .tab,nav.tabs .tab i{transition:none!important}
+  nav.tabs .tab:active i{animation:none!important;transform:scale(1.12)}
+}
+
 </style>

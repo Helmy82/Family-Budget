@@ -268,4 +268,54 @@ nav.tabs .tab.active{color:#1c8f2c}nav.tabs .tab.active i{outline:3px solid #fff
 .datebox{position:relative;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fbfdfc}
 .field .datebox input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0;cursor:pointer}
 .catgrp{font-weight:800;margin:16px 0 4px}.catgrp.a{color:#1550c8}.catgrp.e{color:#2b7d18}.catgrp.m{color:#d9560c}.mv{padding:6px;border-radius:9px;border:1px solid var(--line);font-size:12px}
+
+/* v20: الصفحة الرئيسية كاملة داخل شاشة الهاتف + شريط تنقل أقصر */
+@media (max-width:640px){
+  body:has(#page-home:not(.hidden)){height:100dvh;overflow:hidden}
+  #appView.wrap:has(#page-home:not(.hidden)){
+    height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column;
+    padding:5px 9px calc(53px + env(safe-area-inset-bottom));gap:0
+  }
+  #appView:has(#page-home:not(.hidden))>.top{flex:0 0 27px;height:27px;min-height:27px;margin:0 0 2px;padding:0}
+  #appView:has(#page-home:not(.hidden))>main{flex:1;min-height:0;overflow:hidden}
+  #page-home{height:100%;min-height:0;display:flex;flex-direction:column;gap:0;overflow:hidden}
+  #page-home .sign{flex:0 0 auto;margin:2px auto 5px;padding:5px 12px;max-width:270px;font-size:17px;line-height:1.15;border-width:2px;border-radius:12px;box-shadow:0 3px 7px #0002,inset 0 1px 0 #fff8}
+  #page-home .sign:before,#page-home .sign:after{top:-12px;height:14px;width:3px}
+  #page-home .mstep{flex:0 0 27px;height:27px;margin:0 0 4px;gap:10px;font-size:12px}
+  #page-home .mstep button{width:24px;height:24px;font-size:10px}
+  #page-home .bpill{flex:0 0 auto;min-height:51px;margin:0 auto 5px;padding:5px 12px;gap:6px;border-width:2px;border-radius:25px;box-shadow:0 3px 7px #0003,inset 0 2px 4px #fff5}
+  #page-home .bpill small{font-size:11px;line-height:1.2}
+  #page-home .bpill strong{font-size:clamp(17px,4.6vw,23px);line-height:1.15}
+  #page-home .bi{font-size:26px}
+  #page-home .limbs{flex:0 0 25px;height:25px;margin:-3px auto -2px}
+  #page-home .bcards{flex:1 1 0;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:stretch}
+  #page-home .bcard{min-height:0;height:100%;margin-top:13px;padding:19px 4px 5px;border-width:2px;border-radius:14px;box-shadow:0 3px 7px #0003,inset 0 1px 0 #fff8;display:flex;flex-direction:column}
+  #page-home .bbadge{top:-15px;width:34px;height:34px;font-size:18px;border-width:2px}
+  #page-home .bcard h3{font-size:clamp(11px,3vw,14px);line-height:1.2;margin:0 0 4px}
+  #page-home .bper{font-size:13px;padding:2px 9px;margin-bottom:5px}
+  #page-home .bbox{flex:1;min-height:0;padding:5px 3px;border-radius:10px;display:flex;flex-direction:column;justify-content:space-evenly}
+  #page-home .bbox>div{font-size:9px;line-height:1.25;margin:0;gap:2px}
+  #page-home .bbox b{font-size:clamp(9px,2.5vw,11px)}
+  #page-home .bbox hr{margin:3px 0}
+  #page-home .brem{font-size:10px!important}
+  #page-home .brem b{font-size:clamp(10px,2.8vw,13px)}
+  nav.tabs{height:53px;min-height:53px;padding:3px 5px calc(4px + env(safe-area-inset-bottom));gap:0;border-radius:18px 18px 0 0;box-shadow:0 -3px 10px #0002}
+  nav.tabs .tab{min-width:0;gap:1px;padding:0 1px;font-size:9px;line-height:1.1}
+  nav.tabs .tab i{width:27px;height:27px;font-size:15px;box-shadow:0 2px 4px #0003,inset 0 1px 2px #fff8;transition:transform .22s ease,box-shadow .22s ease}
+  nav.tabs .tab:nth-child(3) i{width:35px;height:35px;font-size:19px;margin-top:-9px;border-width:2px}
+  nav.tabs .tab.active i{transform:translateY(-3px) scale(1.12);outline:2px solid #fff;box-shadow:0 0 0 3px #1c8f2c44,0 4px 8px #0003}
+  nav.tabs .tab:active i{transform:translateY(-5px) scale(1.22);box-shadow:0 0 0 3px #ffffffaa,0 6px 10px #0004}
+  #fab{width:38px;height:38px;font-size:23px;left:10px;bottom:60px;border-width:2px;box-shadow:0 3px 8px #0003}
+}
+@media(max-width:380px) and (max-height:760px){
+  #page-home .sign{font-size:15px;padding:4px 9px;margin-bottom:3px}
+  #page-home .bpill{min-height:45px;margin-bottom:4px;padding:4px 10px}
+  #page-home .bpill small{font-size:10px}
+  #page-home .bpill strong{font-size:17px}
+  #page-home .bi{font-size:22px}
+  #page-home .limbs{height:18px;flex-basis:18px}
+  #page-home .bcard{padding-top:17px}
+  #page-home .bbox>div{font-size:8px}
+  #page-home .bbox b{font-size:9px}
+}
 </style>

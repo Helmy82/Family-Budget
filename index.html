@@ -132,7 +132,7 @@
   <div class="bpill pi"><div><small>إجمالي الإيرادات</small><strong id="totalIncome">0</strong></div><span class="bi">💰</span></div>
   <div class="bpill pe"><div><small>إجمالي المصروفات</small><strong id="totalExpense">0</strong></div><span class="bi">👛</span></div>
   <div class="bpill pb"><div><small>إجمالي المتبقي</small><strong id="balance">0</strong></div><span class="bi">✅</span></div>
-  <svg class="limbs" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><defs><path id="lp" d="M150 0V30M150 30C150 52 50 40 50 70M150 30V70M150 30C150 52 250 40 250 70"/></defs><use href="#lp" stroke="#5b3411" stroke-width="15"/><use href="#lp" stroke="#a9763a" stroke-width="8"/></svg>
+  <svg class="limbs" viewBox="0 0 300 54" preserveAspectRatio="none" aria-hidden="true"><defs><path id="lp" d="M150 0V13M150 13C150 29 50 25 50 53M150 13V53M150 13C150 29 250 25 250 53"/></defs><use href="#lp" stroke="#5b3411" stroke-width="12"/><use href="#lp" stroke="#a9763a" stroke-width="6"/></svg>
   <div class="bcards" id="branchCards"></div>
  </section>
  <section id="page-transactions" class="hidden"><div class="section"><div class="section-head"><h2>كل الحركات</h2></div><input class="search" id="txSearch" placeholder="ابحث في البيان أو التصنيف..."><div class="formgrid" style="margin-top:10px"><div class="field"><label>النوع</label><select id="filterType"><option value="all">الكل</option><option value="income">الإيرادات</option><option value="expense">المصروفات</option></select></div><div class="field"><label>الشهر المالي (من 26 إلى 25)</label><input id="filterMonth" type="month"><small class="muted">اختيار ديسمبر مثلاً يعرض الحركات من 26 نوفمبر إلى 25 ديسمبر.</small></div></div><div id="activeCategoryNotice" class="hidden" style="margin:8px 0;padding:9px 11px;border-radius:10px;background:#edf8f1;color:#28684e;font-size:12px">تصفية حسب التصنيف: <b id="activeCategoryName"></b> <button type="button" class="btn secondary small" id="clearCategoryFilter" style="margin-right:8px">إلغاء التصفية</button></div><div id="allList" class="empty">لا توجد بيانات.</div></div></section>
@@ -321,6 +321,69 @@ nav.tabs .tab.active{color:#1c8f2c}nav.tabs .tab.active i{outline:3px solid #fff
   #page-home .bbox{padding:6px 2px;gap:2px}
   #page-home .bbox>div{font-size:9px}
   #page-home .bbox b{font-size:9px}
+}
+
+
+/* v22: compact glossy summary cards; balanced short branch cards; connected tree limbs */
+#page-home .bpill{
+  min-height:58px;max-width:520px;margin:0 auto 7px;padding:7px 16px;
+  border-width:2px;border-radius:25px;
+  box-shadow:0 5px 12px #0003,inset 0 2px 5px #ffffff70,inset 0 -2px 4px #00000012;
+}
+#page-home .bpill:before{height:38%;left:9%;right:9%;border-radius:0 0 28px 28px;background:#ffffff35}
+#page-home .bpill small{font-size:12px;line-height:1.25}
+#page-home .bpill strong{font-size:22px;margin-top:3px;line-height:1.1}
+#page-home .bpill .bi{width:35px;height:35px;display:grid;place-items:center;border-radius:12px;font-size:26px;filter:drop-shadow(0 2px 2px #0004)}
+#page-home .limbs{height:48px;max-width:660px;margin:-1px auto 0;overflow:visible}
+#page-home .bcards{max-width:660px;gap:12px;align-items:start;margin:0 auto}
+#page-home .bcard{
+  height:auto;min-height:164px;max-height:none;margin:15px 0 0;padding:20px 10px 9px;
+  border-width:2px;border-radius:22px;overflow:visible;
+  box-shadow:0 9px 18px #49300f28,0 3px 7px #0002,inset 0 2px 0 #ffffffd9,inset 0 -3px 7px #24401814;
+}
+#page-home .bbadge{
+  top:-17px;width:38px;height:38px;font-size:21px;border:2px solid #fff;
+  box-shadow:0 5px 10px #173a2c40,0 0 0 2px #ffffffb8,inset 0 2px 4px #fff;
+}
+#page-home .bcard h3{font-size:15px;line-height:1.2;margin:0 0 4px}
+#page-home .bper{font-size:14px;padding:3px 13px;margin:0 auto 7px;border-radius:999px;box-shadow:0 4px 8px #0003,inset 0 2px 3px #fff9}
+#page-home .bbox{
+  padding:6px 8px;border-radius:13px;box-shadow:inset 0 2px 5px #0002,0 2px 5px #fff8;
+}
+#page-home .bbox>div,#page-home .bbox .brem{
+  display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:5px;
+  margin:0 0 3px;font-size:10px;line-height:1.25;white-space:nowrap;
+}
+#page-home .bbox>div:last-child{margin-bottom:0}
+#page-home .bbox b{font-size:10px;white-space:nowrap;direction:ltr}
+#page-home .bbox hr{margin:4px 0;border-color:#b9a77a88}
+#page-home .bbox .brem{font-size:10px!important}
+#page-home .bbox .brem b{font-size:11px}
+@media(max-width:640px){
+  #page-home .bpill{min-height:55px;padding:6px 14px;margin-bottom:6px;border-radius:23px}
+  #page-home .bpill small{font-size:11px}
+  #page-home .bpill strong{font-size:20px;margin-top:3px}
+  #page-home .bpill .bi{width:31px;height:31px;border-radius:10px;font-size:23px}
+  #page-home .limbs{height:43px;max-width:660px;margin:0 auto -1px}
+  #page-home .bcards{max-width:660px;gap:10px;align-items:start}
+  #page-home .bcard{min-height:151px;margin-top:13px;padding:18px 7px 8px;border-radius:19px}
+  #page-home .bbadge{top:-15px;width:35px;height:35px;font-size:19px}
+  #page-home .bcard h3{font-size:clamp(11px,3.2vw,14px);margin-bottom:4px}
+  #page-home .bper{font-size:13px;padding:3px 10px;margin-bottom:6px}
+  #page-home .bbox{padding:6px 5px;border-radius:11px}
+  #page-home .bbox>div,#page-home .bbox .brem{font-size:clamp(8px,2.5vw,10px);gap:3px}
+  #page-home .bbox b{font-size:clamp(8px,2.5vw,10px)}
+  #page-home .bbox .brem b{font-size:clamp(9px,2.7vw,11px)}
+}
+@media(max-width:380px){
+  #page-home .bpill{min-height:51px;padding:5px 10px}
+  #page-home .bpill small{font-size:10px}
+  #page-home .bpill strong{font-size:18px}
+  #page-home .bpill .bi{width:28px;height:28px;font-size:21px}
+  #page-home .limbs{height:39px}
+  #page-home .bcards{gap:7px}
+  #page-home .bcard{min-height:145px;padding:17px 5px 7px;border-radius:17px}
+  #page-home .bbox{padding:5px 3px}
 }
 
 </style>

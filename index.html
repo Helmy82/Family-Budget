@@ -171,7 +171,7 @@
  
  <main>
  <section id="page-home">
-  <div class="section budget-tree"><div class="section-head"><h2>🌳 شجرة الميزانية الشهرية</h2><button class="btn secondary small" id="editRatiosBtn">تعديل النسب</button></div>
+  <div class="section budget-tree"><div class="section-head"><h2>🌳 ميزانية أسرتي</h2><button class="btn secondary small" id="editRatiosBtn">تعديل النسب</button></div>
 <div class="tree-scene"><svg class="tree-illustration" viewBox="0 0 900 980" preserveAspectRatio="none" aria-hidden="true">
 <defs>
  <linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#633414"/><stop offset=".24" stop-color="#a45d25"/><stop offset=".48" stop-color="#d18b43"/><stop offset=".7" stop-color="#99521f"/><stop offset="1" stop-color="#5d3015"/></linearGradient>
@@ -195,8 +195,8 @@
 <g><use href="#leaf" transform="translate(55 405) rotate(-78) scale(.9)"/><use href="#leaf" transform="translate(125 355) rotate(-58) scale(.95)"/><use href="#leaf" transform="translate(775 350) rotate(55) scale(.95)"/><use href="#leaf" transform="translate(850 405) rotate(75) scale(.9)"/></g>
 <g opacity=".95"><use href="#leaf" transform="translate(115 740) rotate(-65) scale(.62)"/><use href="#leaf" transform="translate(165 775) rotate(-45) scale(.52)"/><use href="#leaf" transform="translate(735 770) rotate(50) scale(.55)"/><use href="#leaf" transform="translate(800 735) rotate(68) scale(.62)"/></g>
 </svg><div class="tree-summary">
-<div class="tree-root"><span>💰 إجمالي الإيرادات</span><strong id="treeSalary">0.00 ج.م</strong></div>
-<div class="tree-expenses"><span>🧾 إجمالي المصروفات</span><strong id="treeExpenses">0.00 ج.م</strong></div>
+<div class="tree-root"><span>💰 إجمالي الإيرادات الشهرية</span><strong id="treeSalary">0.00 ج.م</strong></div>
+<div class="tree-expenses"><span>👜 إجمالي المصروفات</span><strong id="treeExpenses">0.00 ج.م</strong></div>
 <div class="tree-net" id="treeNetCard"><span>✨ إجمالي المتبقي</span><strong id="treeRemaining">0.00 ج.م</strong><small>الإيرادات − المصروفات</small></div>
 </div><div class="tree-trunk" aria-hidden="true"><span></span></div><div class="tree-branches" id="treeBranches"></div></div>
 <div id="ratioEditor" class="ratio-editor hidden"><p class="muted">عدّل النسب، ويجب أن يكون مجموعها 100%.</p><div class="ratio-grid"><label>أساسيات %<input id="ratioEssentials" type="number" min="0" max="100" step="1"></label><label>ترفيه %<input id="ratioFun" type="number" min="0" max="100" step="1"></label><label>طوارئ %<input id="ratioEmergency" type="number" min="0" max="100" step="1"></label></div><div class="actions"><button class="btn" id="saveRatiosBtn">حفظ النسب</button><button class="btn secondary" id="cancelRatiosBtn">إلغاء</button></div></div></div>
@@ -589,4 +589,95 @@ initFirebase();
  .bottom-tabs .tab>span:last-child{font-size:8px!important}
 }
 @media(max-width:350px){.tree-branch .branch-values b{font-size:8px!important}.tree-branch .branch-name{font-size:9px!important}.tree-branch .branch-icon{width:38px!important;height:38px!important}}
+
+/* v29 compact bottom dock: keep the navigation minimal on phones */
+.bottom-tabs{
+  min-height:46px!important;
+  height:auto!important;
+  padding:2px 5px calc(2px + env(safe-area-inset-bottom))!important;
+  gap:0!important;
+  border-radius:18px 18px 0 0!important;
+  box-shadow:0 -4px 13px #283a5a20!important;
+}
+.bottom-tabs .tab{
+  min-height:39px!important;
+  height:39px!important;
+  gap:1px!important;
+  padding:0!important;
+  transform:none!important;
+}
+.bottom-tabs .tab .nav-icon{
+  width:23px!important;height:23px!important;min-width:23px!important;
+  font-size:13px!important;border-width:1.5px!important;
+  box-shadow:0 2px 4px #25324a28,inset 0 1px 2px #ffffffd9!important;
+  transform:none!important;
+}
+.bottom-tabs .tab.active .nav-icon{
+  width:29px!important;height:29px!important;min-width:29px!important;
+  font-size:16px!important;transform:translateY(-3px)!important;
+  box-shadow:0 0 0 2px #fff,0 5px 9px #183c5350,inset 0 1px 3px #fff!important;
+}
+.bottom-tabs .nav-home-tab.active .nav-icon{
+  width:34px!important;height:34px!important;min-width:34px!important;
+  font-size:18px!important;transform:translateY(-5px)!important;
+}
+.bottom-tabs .tab>span:last-child{
+  font-size:7px!important;line-height:1!important;font-weight:800!important;
+}
+#appView{padding-bottom:56px!important}
+@media(max-width:360px){
+ .bottom-tabs{min-height:43px!important;padding:1px 3px calc(1px + env(safe-area-inset-bottom))!important}
+ .bottom-tabs .tab{min-height:36px!important;height:36px!important}
+ .bottom-tabs .tab .nav-icon{width:21px!important;height:21px!important;min-width:21px!important;font-size:12px!important}
+ .bottom-tabs .tab.active .nav-icon{width:27px!important;height:27px!important;min-width:27px!important;font-size:15px!important}
+ .bottom-tabs .nav-home-tab.active .nav-icon{width:31px!important;height:31px!important;min-width:31px!important;font-size:17px!important}
+ .bottom-tabs .tab>span:last-child{font-size:6.5px!important}
+}
+
+/* v30: polished illustrated budget tree based on approved reference */
+.budget-tree{position:relative!important;isolation:isolate!important;overflow:hidden!important;padding:12px!important;border:2px solid #d7eadb!important;border-radius:27px!important;background:linear-gradient(180deg,#eaf8ef 0%,#f8fff8 44%,#eaf8e6 100%)!important;box-shadow:0 10px 28px #245b3424,inset 0 0 0 4px #ffffff9c!important}
+.budget-tree>.section-head{position:relative!important;z-index:4!important;min-height:62px!important;margin:0 0 12px!important;padding:10px 14px!important;border:3px solid #e6ad43!important;border-radius:28px!important;background:linear-gradient(180deg,#ffe6a0 0%,#ffc75a 48%,#e9a638 100%)!important;box-shadow:0 5px 0 #9b5d1f55,0 8px 14px #704b1e30,inset 0 3px 5px #fff9d9!important}
+.budget-tree>.section-head h2{font-family:Georgia,Tahoma,serif!important;font-size:clamp(17px,4.8vw,23px)!important;font-weight:1000!important;color:#173a76!important;text-shadow:0 1px #fff7d2!important}
+.budget-tree>.section-head #editRatiosBtn{background:linear-gradient(145deg,#fff,#e8f4ec)!important;border:1px solid #d5e6d8!important;border-radius:15px!important;box-shadow:0 3px 7px #31583b24!important;color:#27664b!important;font-weight:900!important}
+.tree-scene{position:relative!important;isolation:isolate!important;min-height:0!important;padding:8px 0 15px!important;border-radius:20px!important;background:linear-gradient(180deg,#dff3ff 0%,#effbff 38%,#f9fff0 74%,#b8e58c 100%)!important;overflow:visible!important}
+.tree-scene:before{content:"";position:absolute;z-index:0;pointer-events:none;left:-4%;right:-4%;bottom:0;height:18%;background:radial-gradient(ellipse at 50% 100%,#397d24 0%,#68ad3e 38%,#b7df7b 70%,transparent 72%);filter:blur(1px)}
+.tree-illustration{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:1!important;pointer-events:none!important;overflow:visible!important;opacity:1!important;filter:drop-shadow(0 3px 4px #1f542a38)!important}
+.tree-summary{position:relative!important;z-index:3!important;display:grid!important;grid-template-columns:1fr!important;gap:10px!important;width:92%!important;max-width:560px!important;margin:0 auto!important}
+.tree-root,.tree-expenses,.tree-net{position:relative!important;z-index:3!important;display:grid!important;grid-template-columns:1fr auto!important;align-items:center!important;gap:5px 10px!important;width:100%!important;min-height:75px!important;margin:0!important;padding:11px 15px!important;border-radius:32px!important;font-weight:1000!important;color:#fff!important;box-shadow:0 7px 0 #51351d42,0 13px 21px #253b3045,inset 0 3px 7px #ffffffed!important;text-shadow:0 2px 3px #1e3a3b65!important}
+.tree-root{border:4px solid #d8ffe5!important;background:linear-gradient(145deg,#21e477 0%,#08a34e 45%,#00652e 100%)!important}
+.tree-root span,.tree-expenses span,.tree-net span{font-size:clamp(14px,3.7vw,20px)!important;color:#fff!important}
+.tree-root strong,.tree-expenses strong{font-size:clamp(18px,5vw,25px)!important;color:#fff!important;direction:ltr!important;unicode-bidi:plaintext!important;white-space:nowrap!important}
+.tree-expenses{border:4px solid #ffe4df!important;background:linear-gradient(145deg,#ff776e 0%,#f32e38 52%,#bd0c25 100%)!important}
+.tree-net{min-height:100px!important;border:5px solid #e3f8ff!important;border-radius:42px!important;background:linear-gradient(145deg,#40caff 0%,#087be9 48%,#064bb8 100%)!important;box-shadow:0 0 0 4px #2589e83b,0 9px 0 #073f8c55,0 17px 26px #0755ad65,inset 0 4px 8px #ffffffed!important}
+.tree-net strong{font-size:clamp(27px,7vw,38px)!important;color:#fff!important;direction:ltr!important;unicode-bidi:plaintext!important;white-space:nowrap!important}
+.tree-net small{grid-column:1/-1!important;font-size:11px!important;color:#fff!important;text-align:right!important;opacity:.95!important}
+.tree-net.is-negative{background:linear-gradient(145deg,#ff9b85,#d32235)!important;border-color:#ffe2dc!important}
+.tree-trunk{display:none!important}
+.tree-branches{position:relative!important;z-index:3!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;direction:rtl!important;gap:8px!important;padding:30px 1px 0!important;margin:0!important}
+.tree-branches:before{display:none!important}
+.tree-branch{position:relative!important;min-width:0!important;overflow:visible!important;padding:0!important;border:3px solid var(--branch-edge)!important;border-radius:28px 28px 22px 22px!important;background:linear-gradient(180deg,var(--branch-bg) 0%,#fff 84%)!important;box-shadow:0 8px 0 #64432255,0 14px 20px #263b2b38,inset 0 3px 5px #ffffff!important}
+.tree-branch:before{content:""!important;display:block!important;position:absolute!important;z-index:-1!important;top:-33px!important;left:50%!important;width:10px!important;height:35px!important;margin:0!important;transform:translateX(-50%)!important;border-radius:10px!important;background:linear-gradient(90deg,#75401d,#d08b43 48%,#683716)!important;box-shadow:0 2px 4px #55301555!important}
+.tree-branch button{display:flex!important;flex-direction:column!important;align-items:center!important;width:100%!important;height:100%!important;padding:10px 5px 12px!important;gap:5px!important;background:transparent!important}
+.tree-branch .branch-icon{display:grid!important;place-items:center!important;width:53px!important;height:53px!important;min-width:53px!important;margin-top:-31px!important;border:3px solid #fff!important;border-radius:50%!important;background:linear-gradient(145deg,#fff,#d9edff)!important;box-shadow:0 6px 0 #5c412d4a,0 10px 15px #283c3c45,inset 0 2px 4px #fff!important;font-size:28px!important}
+.tree-branch.essentials .branch-icon{background:linear-gradient(145deg,#8bd5ff,#0875df)!important}.tree-branch.fun .branch-icon{background:linear-gradient(145deg,#d9ff7d,#62c42a)!important}.tree-branch.emergency .branch-icon{background:linear-gradient(145deg,#ffe17b,#ff9914)!important}
+.tree-branch .branch-name{font-size:clamp(11px,3vw,17px)!important;font-weight:1000!important;color:var(--branch-ink)!important;white-space:nowrap!important}
+.tree-branch .branch-percent{margin:2px 0 3px!important;padding:3px 12px!important;border-radius:22px!important;background:var(--branch-ink)!important;color:#fff!important;font-size:clamp(14px,3.8vw,20px)!important;font-weight:1000!important;box-shadow:0 4px 8px #263b3240!important}
+.tree-branch .branch-values{display:grid!important;gap:5px!important;width:100%!important;margin-top:3px!important;padding:8px 5px!important;border:2px solid #fff!important;border-radius:17px!important;background:linear-gradient(180deg,#fffefa,#fff1d7)!important;box-shadow:0 4px 9px #66441f22!important}
+.tree-branch .branch-values>div{display:grid!important;grid-template-columns:1fr!important;justify-items:center!important;gap:2px!important;padding:3px 1px!important;background:transparent!important;border-radius:0!important}
+.tree-branch .branch-values small{font-size:clamp(9px,2.5vw,12px)!important;font-weight:800!important;color:#594532!important;white-space:nowrap!important}
+.tree-branch .branch-values b{font-size:clamp(9px,2.55vw,13px)!important;font-weight:900!important;color:#3b2a1d!important;text-align:center!important;white-space:nowrap!important;direction:rtl!important}
+.tree-branch .branch-values .branch-left{border-top:1px solid #e7d8bf!important;background:transparent!important}.tree-branch .branch-values .branch-left b{color:#11833d!important;font-size:clamp(10px,2.8vw,14px)!important}
+.tree-branch.essentials{--branch-bg:#a9dcff!important;--branch-edge:#1385e8!important;--branch-ink:#075eb4!important}.tree-branch.fun{--branch-bg:#d6f36e!important;--branch-edge:#8dc921!important;--branch-ink:#268320!important}.tree-branch.emergency{--branch-bg:#ffd36c!important;--branch-edge:#f6a51c!important;--branch-ink:#b94c00!important}
+/* Compact, colorful navigation dock: deliberately smaller than the reference mockup */
+.bottom-tabs{position:fixed!important;z-index:20!important;left:50%!important;right:auto!important;bottom:0!important;transform:translateX(-50%)!important;width:100%!important;max-width:980px!important;display:flex!important;justify-content:space-around!important;align-items:center!important;min-height:48px!important;height:auto!important;padding:3px 5px calc(3px + env(safe-area-inset-bottom))!important;gap:0!important;overflow:visible!important;border:1px solid #e6e6fa!important;border-bottom:0!important;border-radius:19px 19px 0 0!important;background:linear-gradient(180deg,#fff 0%,#f3f2ff 100%)!important;box-shadow:0 -5px 16px #283a5a20!important}
+.bottom-tabs .tab{flex:1 1 20%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:39px!important;height:39px!important;padding:0!important;gap:1px!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important;color:#24365d!important;overflow:visible!important}
+.bottom-tabs .tab .nav-icon{display:grid!important;place-items:center!important;width:23px!important;height:23px!important;min-width:23px!important;border:1.5px solid #fff!important;border-radius:50%!important;color:#fff!important;font-size:13px!important;box-shadow:0 2px 4px #25324a30,inset 0 1px 2px #ffffffed!important;transform:none!important;transition:all .22s ease!important}
+.bottom-tabs .nav-settings{background:linear-gradient(145deg,#ff879c,#e52f61)!important}.bottom-tabs .nav-shopping{background:linear-gradient(145deg,#ffd36e,#f28a16)!important}.bottom-tabs .nav-home{background:linear-gradient(145deg,#42e69a,#079b62)!important}.bottom-tabs .nav-reports{background:linear-gradient(145deg,#b9a0ff,#7542d6)!important}.bottom-tabs .nav-transactions{background:linear-gradient(145deg,#73c8ff,#2778df)!important}
+.bottom-tabs .tab.active .nav-icon{width:29px!important;height:29px!important;min-width:29px!important;font-size:16px!important;transform:translateY(-3px)!important;box-shadow:0 0 0 2px #fff,0 5px 9px #183c5355,inset 0 1px 3px #fff!important}
+.bottom-tabs .nav-home-tab.active .nav-icon{width:34px!important;height:34px!important;min-width:34px!important;font-size:18px!important;transform:translateY(-5px)!important}
+.bottom-tabs .tab>span:last-child{font-size:7px!important;line-height:1!important;font-weight:900!important;white-space:nowrap!important;color:#172c59!important}
+#appView{padding-bottom:58px!important}
+@media(max-width:420px){.budget-tree{padding:9px!important;border-radius:22px!important}.budget-tree>.section-head{min-height:54px!important;padding:7px 10px!important;margin-bottom:8px!important}.tree-scene{padding-top:5px!important}.tree-summary{width:94%!important;gap:8px!important}.tree-root,.tree-expenses{min-height:63px!important;padding:8px 11px!important;border-radius:25px!important}.tree-root span,.tree-expenses span{font-size:13px!important}.tree-root strong,.tree-expenses strong{font-size:clamp(15px,4.2vw,19px)!important}.tree-net{min-height:83px!important;padding:8px 11px!important;border-radius:31px!important}.tree-net span{font-size:15px!important}.tree-net strong{font-size:clamp(23px,6vw,31px)!important}.tree-net small{font-size:9px!important}.tree-branches{gap:5px!important;padding-top:26px!important}.tree-branch{border-width:2px!important;border-radius:21px 21px 16px 16px!important}.tree-branch button{padding:9px 2px 8px!important;gap:4px!important}.tree-branch .branch-icon{width:42px!important;height:42px!important;min-width:42px!important;margin-top:-25px!important;font-size:22px!important}.tree-branch .branch-name{font-size:10px!important}.tree-branch .branch-percent{font-size:13px!important;padding:2px 8px!important}.tree-branch .branch-values{padding:6px 3px!important;gap:4px!important;border-radius:12px!important}.tree-branch .branch-values small{font-size:8.5px!important}.tree-branch .branch-values b{font-size:clamp(8px,2.35vw,10px)!important}.tree-branch .branch-values .branch-left b{font-size:9px!important}.bottom-tabs{min-height:45px!important;padding:2px 4px calc(2px + env(safe-area-inset-bottom))!important}.bottom-tabs .tab{min-height:36px!important;height:36px!important}.bottom-tabs .tab .nav-icon{width:21px!important;height:21px!important;min-width:21px!important;font-size:12px!important}.bottom-tabs .tab.active .nav-icon{width:27px!important;height:27px!important;min-width:27px!important;font-size:15px!important}.bottom-tabs .nav-home-tab.active .nav-icon{width:31px!important;height:31px!important;min-width:31px!important;font-size:17px!important}.bottom-tabs .tab>span:last-child{font-size:6.5px!important}#appView{padding-bottom:52px!important}}
+@media(max-width:350px){.tree-branches{gap:4px!important}.tree-branch .branch-name{font-size:9px!important}.tree-branch .branch-values small{font-size:8px!important}.tree-branch .branch-values b{font-size:8px!important}.tree-branch .branch-icon{width:37px!important;height:37px!important;min-width:37px!important}}
+@media(prefers-reduced-motion:reduce){.bottom-tabs .tab .nav-icon{transition:none!important}}
 </style>

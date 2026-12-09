@@ -443,6 +443,22 @@ nav.tabs .tab.add-tab i{background:linear-gradient(145deg,#75e879,#15963d)!impor
 }
 @media(max-width:380px){#page-home .bcard{height:clamp(305px,37vh,380px);min-height:305px;padding-left:3px;padding-right:3px}}
 
+
+/* ===== v33: تحسين شكل الرئيسية ===== */
+#page-home .limbs{display:block!important;width:100%!important;max-width:520px!important;height:auto!important;margin:2px auto -14px!important;position:relative;z-index:1;filter:drop-shadow(0 4px 3px #0004)}
+#page-home .bcards{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:9px!important;align-items:start!important;max-width:520px!important;margin:0 auto!important}
+#page-home .bcard{display:block!important;height:auto!important;min-height:0!important;padding:34px 5px 9px!important;margin-top:24px!important;border-radius:20px!important;text-align:center!important;cursor:pointer;font-family:inherit}
+#page-home .bcard h3{font-size:17px!important;margin:0 0 6px!important;line-height:1.2!important}
+#page-home .bper{display:inline-block!important;font-size:17px!important;padding:2px 15px!important;margin-bottom:8px!important}
+#page-home .bbox{padding:7px 3px 6px!important;border-radius:14px!important;height:auto!important}
+#page-home .bbox>div{display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important;margin:0 0 6px!important;line-height:1.25!important}
+#page-home .bbox>div span{font-size:12px!important;font-weight:600!important;color:#5d5a48!important}
+#page-home .bbox b{font-size:clamp(12px,3.9vw,15px)!important;white-space:nowrap!important;direction:ltr!important;overflow-wrap:normal!important;color:#1d2a5a!important}
+#page-home .bbox hr{margin:1px 0 6px!important}
+#page-home .bbox .brem{margin:0!important}#page-home .bbox .brem b{color:#13803a!important;font-size:clamp(13px,4.2vw,16px)!important}#page-home .bbox .brem.neg b{color:#d01818!important}
+#page-home .branch-tap-hint{display:block!important;position:static!important;margin-top:7px!important;font-size:12px!important;font-weight:700!important;color:#1d2a5a!important}
+#page-home .bpill small{font-size:13px!important}#page-home .bpill strong{font-size:24px!important}
+.foot{background:#ffffffd9;border-radius:12px;padding:8px 12px;margin:14px 0 96px!important;color:#4b5a53!important}
 </style>
 </head>
 <body>
@@ -465,21 +481,20 @@ nav.tabs .tab.add-tab i{background:linear-gradient(145deg,#75e879,#15963d)!impor
   <div class="bpill pi"><div><small>إجمالي الإيرادات</small><strong id="totalIncome">0</strong></div><span class="bi">💰</span></div>
   <div class="bpill pe"><div><small>إجمالي المصروفات</small><strong id="totalExpense">0</strong></div><span class="bi">👛</span></div>
   <div class="bpill pb"><div><small>إجمالي المتبقي</small><strong id="balance">0</strong></div><span class="bi">✅</span></div>
-  <svg class="limbs" viewBox="0 0 300 72" preserveAspectRatio="none" aria-hidden="true">
+  <svg class="limbs" viewBox="0 0 300 70" aria-hidden="true">
    <defs>
-    <linearGradient id="wood" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#d69a50"/><stop offset=".48" stop-color="#9a5b24"/><stop offset="1" stop-color="#633710"/></linearGradient>
-    <linearGradient id="leaf" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#b9ec43"/><stop offset="1" stop-color="#25852c"/></linearGradient>
-    <path id="mainBranch" d="M150 7 C137 17 111 20 82 25 C57 29 35 38 18 54 M150 7 C163 17 189 20 218 25 C243 29 265 38 282 54 M150 7 C148 25 150 43 150 67"/>
-    <path id="leafShape" d="M0 0 C-12 -13 -28 -12 -32 -2 C-20 8 -8 8 0 0Z"/>
+    <linearGradient id="wood" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5a3412"/><stop offset=".5" stop-color="#c58a45"/><stop offset="1" stop-color="#6b3f17"/></linearGradient>
+    <linearGradient id="leaf" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#c4f05a"/><stop offset="1" stop-color="#2a8a2e"/></linearGradient>
+    <path id="mainBranch" d="M150 4 C132 14 98 16 68 26 C55 31 50 44 50 68 M150 4 C168 14 202 16 232 26 C245 31 250 44 250 68 M150 4 C150 28 150 46 150 68"/>
+    <path id="leafShape" d="M0 0 C-6 -9 -18 -9 -22 -1 C-14 6 -6 6 0 0Z"/>
    </defs>
-   <use href="#mainBranch" fill="none" stroke="#5c3515" stroke-width="13" stroke-linecap="round"/>
-   <use href="#mainBranch" fill="none" stroke="url(#wood)" stroke-width="7" stroke-linecap="round"/>
-   <g fill="url(#leaf)" stroke="#397b25" stroke-width=".8">
-    <use href="#leafShape" transform="translate(40 39) rotate(-28)"/><use href="#leafShape" transform="translate(57 30) rotate(18)"/>
-    <use href="#leafShape" transform="translate(82 25) rotate(-20)"/><use href="#leafShape" transform="translate(101 21) rotate(22)"/>
-    <use href="#leafShape" transform="translate(121 17) rotate(-24)"/><use href="#leafShape" transform="translate(260 39) rotate(208)"/>
-    <use href="#leafShape" transform="translate(243 30) rotate(162)"/><use href="#leafShape" transform="translate(218 25) rotate(200)"/>
-    <use href="#leafShape" transform="translate(199 21) rotate(158)"/><use href="#leafShape" transform="translate(179 17) rotate(204)"/>
+   <use href="#mainBranch" fill="none" stroke="#3f2209" stroke-width="12" stroke-linecap="round"/>
+   <use href="#mainBranch" fill="none" stroke="url(#wood)" stroke-width="8" stroke-linecap="round"/>
+   <path d="M150 6V12" stroke="#3f2209" stroke-width="16" stroke-linecap="round"/><path d="M150 6V12" stroke="url(#wood)" stroke-width="11" stroke-linecap="round"/>
+   <g fill="url(#leaf)" stroke="#2f7a25" stroke-width=".7">
+    <use href="#leafShape" transform="translate(124 15) rotate(-35)"/><use href="#leafShape" transform="translate(112 22) rotate(150)"/><use href="#leafShape" transform="translate(96 19) rotate(-20)"/><use href="#leafShape" transform="translate(84 28) rotate(160)"/><use href="#leafShape" transform="translate(70 25) rotate(-40)"/><use href="#leafShape" transform="translate(58 36) rotate(-100)"/><use href="#leafShape" transform="translate(54 50) rotate(110)"/><use href="#leafShape" transform="translate(47 58) rotate(-120)"/>
+    <use href="#leafShape" transform="translate(176 15) rotate(215)"/><use href="#leafShape" transform="translate(188 22) rotate(30)"/><use href="#leafShape" transform="translate(204 19) rotate(200)"/><use href="#leafShape" transform="translate(216 28) rotate(20)"/><use href="#leafShape" transform="translate(230 25) rotate(220)"/><use href="#leafShape" transform="translate(242 36) rotate(280)"/><use href="#leafShape" transform="translate(246 50) rotate(70)"/><use href="#leafShape" transform="translate(253 58) rotate(300)"/>
+    <use href="#leafShape" transform="translate(146 36) rotate(120)"/><use href="#leafShape" transform="translate(154 48) rotate(40)"/><use href="#leafShape" transform="translate(146 58) rotate(140)"/>
    </g>
   </svg>
   <div class="bcards" id="branchCards"></div>
@@ -531,11 +546,11 @@ $('navAdd').onclick=()=>{if(!editingId)resetForm();openSheet()};$('closeSheet').
 document.querySelectorAll('#grpBtns button').forEach(b=>b.onclick=()=>{curGroup=b.dataset.g;fillCategorySelect()});
 $('catType').onchange=()=>$('catGroupField').classList.toggle('hidden',$('catType').value!=='expense');
 $('mPrev').onclick=()=>{homeOff--;renderHome()};$('mNext').onclick=()=>{homeOff++;renderHome()};
-function renderHome(){const n=new Date(),b=new Date(n.getFullYear(),n.getMonth()+(n.getDate()>=26?1:0)+homeOff,1),pd=x=>String(x).padStart(2,'0'),k=d=>d.getFullYear()+'-'+pd(d.getMonth()+1)+'-'+pd(d.getDate()),S=k(new Date(b.getFullYear(),b.getMonth()-1,26)),E=k(new Date(b.getFullYear(),b.getMonth(),25));$('monthLbl').textContent=b.toLocaleDateString('ar-EG',{month:'long',year:'numeric'});const L=txs.filter(t=>t.date&&t.date>=S&&t.date<=E),inc=L.filter(t=>t.type==='income').reduce((a,t)=>a+Number(t.amount),0),sp={a:0,e:0,m:0};L.filter(t=>t.type==='expense').forEach(t=>{const g=t.group||groupOf(t.category);sp[g]=(sp[g]||0)+Number(t.amount)});const out=sp.a+sp.e+sp.m,fm=v=>Number(v||0).toLocaleString('en-US',{maximumFractionDigits:0})+' ج.م';$('totalIncome').textContent=fm(inc);$('totalExpense').textContent=fm(out);$('balance').textContent=fm(inc-out);$('branchCards').innerHTML=GR.map(g=>{const al=inc*g.p/100,rem=al-sp[g.k];return `<button type="button" class="bcard bc-${g.k}" onclick="filterByBranch('${g.k}')" aria-label="عرض حركات ${g.n}"><span class="bbadge">${g.i}</span><h3>${g.n}</h3><b class="bper">${g.p}%</b><div class="bbox"><div><span>المخصص :</span><b>${fm(al)}</b></div><div><span>المصروف :</span><b>${fm(sp[g.k])}</b></div><hr><div class="brem ${rem<0?'neg':''}"><span>المتبقي :</span><b>${fm(rem)}</b></div></div><small class="branch-tap-hint">اضغط لعرض الحركات</small></button>`}).join('')}
+function renderHome(){const n=new Date(),b=new Date(n.getFullYear(),n.getMonth()+(n.getDate()>=26?1:0)+homeOff,1),pd=x=>String(x).padStart(2,'0'),k=d=>d.getFullYear()+'-'+pd(d.getMonth()+1)+'-'+pd(d.getDate()),S=k(new Date(b.getFullYear(),b.getMonth()-1,26)),E=k(new Date(b.getFullYear(),b.getMonth(),25));$('monthLbl').textContent=b.toLocaleDateString('ar-EG',{month:'long',year:'numeric'});const L=txs.filter(t=>t.date&&t.date>=S&&t.date<=E),inc=L.filter(t=>t.type==='income').reduce((a,t)=>a+Number(t.amount),0),sp={a:0,e:0,m:0};L.filter(t=>t.type==='expense').forEach(t=>{const g=t.group||groupOf(t.category);sp[g]=(sp[g]||0)+Number(t.amount)});const out=sp.a+sp.e+sp.m,fm=v=>Number(v||0).toLocaleString('en-US',{maximumFractionDigits:0})+' ج.م';$('totalIncome').textContent=fm(inc);$('totalExpense').textContent=fm(out);$('balance').textContent=fm(inc-out);$('branchCards').innerHTML=GR.map(g=>{const al=inc*g.p/100,rem=al-sp[g.k];return `<button type="button" class="bcard bc-${g.k}" onclick="filterByBranch('${g.k}')" aria-label="عرض حركات ${g.n}"><span class="bbadge">${g.i}</span><h3>${g.n}</h3><b class="bper">${g.p}%</b><div class="bbox"><div><span>المخصص :</span><b>${fm(al)}</b></div><div><span>المصروف :</span><b>${fm(sp[g.k])}</b></div><hr><div class="brem ${rem<0?'neg':''}"><span>المتبقي :</span><b>${fm(rem)}</b></div></div><small class="branch-tap-hint">عرض الحركات ‹</small></button>`}).join('')}
 window.moveCat=async(name,g)=>{try{await coll('categories').doc('main').set({...cats,groups:{...(cats.groups||{}),[name]:g}});toast('تم نقل التصنيف')}catch(e){toast('تعذر النقل')}};
 function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2600)}
-function setPage(p){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===p));['home','transactions','reports','shopping','settings'].forEach(x=>$('page-'+x).classList.toggle('hidden',x!==p));if(p==='reports')renderCharts();if(p==='settings')renderCats()}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setPage(b.dataset.page));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>setPage(b.dataset.goto));
+function setPage(p){if(!p)return;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===p));['home','transactions','reports','shopping','settings'].forEach(x=>$('page-'+x).classList.toggle('hidden',x!==p));if(p==='reports')renderCharts();if(p==='settings')renderCats()}
+document.querySelectorAll('.tab[data-page]').forEach(b=>b.onclick=()=>setPage(b.dataset.page));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>setPage(b.dataset.goto));
 function initFirebase(){if(firebaseConfig.apiKey.startsWith('ضع_')){ $('authError').textContent='يلزم إعداد Firebase أولاً. راجع ملف دليل_التشغيل.txt المرفق.';return false;}firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(u=>{user=u;if(u)startApp();else showLogin();});return true}
 function showLogin(){$('loginView').classList.remove('hidden');$('appView').classList.add('hidden')}
 function startApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('userEmail').textContent=user.email||'حساب الأسرة';setTxDate(todayDMY());curGroup='a';const today=new Date();const financialMonth=new Date(today.getFullYear(),today.getMonth()+(today.getDate()>=26?1:0),1);$('filterMonth').value=financialMonth.getFullYear()+'-'+String(financialMonth.getMonth()+1).padStart(2,'0');$('syncState').textContent='المزامنة المباشرة مفعّلة';listenData();}

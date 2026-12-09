@@ -508,6 +508,14 @@ nav.tabs .tab[data-page].active{color:#1c6f2c!important;transform:translateY(-1p
 nav.tabs .tab[data-page].active span,nav.tabs .tab[data-page].active{font-weight:800!important}
 nav.tabs .tab.add-tab:active i{transform:scale(1.25) rotate(90deg)}
 @media(prefers-reduced-motion:reduce){nav.tabs .tab,nav.tabs .tab i{transition:none!important}}
+
+/* ===== v36: نموذج الإضافة كصفحة عادية والشريط ظاهر ===== */
+.sheetwrap{position:fixed!important;left:0!important;right:0!important;top:34px!important;bottom:60px!important;z-index:15!important;display:block!important;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 12px 14px!important;background:linear-gradient(rgba(245,250,247,.58),rgba(245,250,247,.68)),url('./family-nature-bg.jpg') center center/cover!important;background-color:#d9eee7!important}
+.sheetwrap.hidden{display:none!important}
+.sheet{max-width:980px!important;max-height:none!important;overflow:visible!important;border-radius:18px!important;margin:0 auto!important}
+nav.tabs .tab.add-tab.open i{transform:translateY(-15px) scale(1.55)!important;box-shadow:0 8px 14px #0004,0 0 0 3px #fff,0 0 0 5px #1c8f2c88!important}
+nav.tabs .tab.add-tab.open{color:#1c6f2c!important;font-weight:800!important}
+.grp button{font-size:12px!important;padding:10px 2px!important;white-space:nowrap!important}
 </style>
 </head>
 <body>
@@ -574,7 +582,11 @@ function todayDMY(){const d=new Date();return `${String(d.getDate()).padStart(2,
 function fmtD(v){const t=formatDateDMY(v);return /^\d{2}\/\d{2}\/\d{4}$/.test(t)?t.split('/').join('\u200F/\u200F'):t}
 function setTxDate(d){const iso=parseDateDMY(d)||parseDateDMY(todayDMY());$('txDate').value=formatDateDMY(iso);$('txDateNative').value=iso;$('dateShow').innerHTML=fmtD(iso)}
 $('txDateNative').onchange=e=>{if(e.target.value)setTxDate(formatDateDMY(e.target.value))};$('txDateNative').onclick=e=>{try{e.target.showPicker()}catch(x){}};
-function openSheet(){$('entrySheet').classList.remove('hidden')}function closeSheet(){$('entrySheet').classList.add('hidden')}
+function placeSheet(){const n=document.querySelector('nav.tabs'),t=document.querySelector('.top');$('entrySheet').style.bottom=n.offsetHeight+'px';$('entrySheet').style.top=Math.max(0,Math.round(t.getBoundingClientRect().bottom))+'px'}
+function syncTabs(){const o=!$('entrySheet').classList.contains('hidden');document.querySelectorAll('.tab[data-page]').forEach(b=>b.classList.toggle('active',!o&&b.dataset.page===(window.__page||'home')));$('navAdd').classList.toggle('open',o)}
+function openSheet(){window.scrollTo(0,0);placeSheet();$('entrySheet').classList.remove('hidden');$('entrySheet').scrollTop=0;syncTabs()}
+function closeSheet(){$('entrySheet').classList.add('hidden');syncTabs()}
+window.addEventListener('resize',()=>{if(!$('entrySheet').classList.contains('hidden'))placeSheet()});
 $('navAdd').onclick=()=>{if(!editingId)resetForm();openSheet()};$('closeSheet').onclick=()=>{if(editingId)resetForm();else closeSheet()};
 document.querySelectorAll('#grpBtns button').forEach(b=>b.onclick=()=>{curGroup=b.dataset.g;fillCategorySelect()});
 $('catType').onchange=()=>$('catGroupField').classList.toggle('hidden',$('catType').value!=='expense');
@@ -582,7 +594,7 @@ $('mPrev').onclick=()=>{homeOff--;renderHome()};$('mNext').onclick=()=>{homeOff+
 function renderHome(){const n=new Date(),b=new Date(n.getFullYear(),n.getMonth()+(n.getDate()>=26?1:0)+homeOff,1),pd=x=>String(x).padStart(2,'0'),k=d=>d.getFullYear()+'-'+pd(d.getMonth()+1)+'-'+pd(d.getDate()),S=k(new Date(b.getFullYear(),b.getMonth()-1,26)),E=k(new Date(b.getFullYear(),b.getMonth(),25));$('monthLbl').textContent=b.toLocaleDateString('ar-EG',{month:'long',year:'numeric'});const L=txs.filter(t=>t.date&&t.date>=S&&t.date<=E),inc=L.filter(t=>t.type==='income').reduce((a,t)=>a+Number(t.amount),0),sp={a:0,e:0,m:0};L.filter(t=>t.type==='expense').forEach(t=>{const g=t.group||groupOf(t.category);sp[g]=(sp[g]||0)+Number(t.amount)});const out=sp.a+sp.e+sp.m,fm=v=>Number(v||0).toLocaleString('en-US',{maximumFractionDigits:0})+' ج.م';$('totalIncome').textContent=fm(inc);$('totalExpense').textContent=fm(out);$('balance').textContent=fm(inc-out);$('branchCards').innerHTML=GR.map(g=>{const al=inc*g.p/100,rem=al-sp[g.k];return `<button type="button" class="bcard bc-${g.k}" onclick="filterByBranch('${g.k}')" aria-label="عرض حركات ${g.n}"><span class="bbadge">${g.i}</span><h3>${g.n}</h3><b class="bper">${g.p}%</b><div class="bbox"><div><span>المخصص :</span><b>${fm(al)}</b></div><div><span>المصروف :</span><b>${fm(sp[g.k])}</b></div><hr><div class="brem ${rem<0?'neg':''}"><span>المتبقي :</span><b>${fm(rem)}</b></div></div><small class="branch-tap-hint">عرض الحركات ‹</small></button>`}).join('')}
 window.moveCat=async(name,g)=>{try{await coll('categories').doc('main').set({...cats,groups:{...(cats.groups||{}),[name]:g}});toast('تم نقل التصنيف')}catch(e){toast('تعذر النقل')}};
 function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2600)}
-function setPage(p){if(!p)return;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===p));['home','transactions','shopping','settings'].forEach(x=>$('page-'+x).classList.toggle('hidden',x!==p));if(p==='settings')renderCats()}
+function setPage(p){if(!p)return;window.__page=p;if(!$('entrySheet').classList.contains('hidden')){if(editingId)resetForm();else closeSheet()}document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===p));['home','transactions','shopping','settings'].forEach(x=>$('page-'+x).classList.toggle('hidden',x!==p));if(p==='settings')renderCats()}
 document.querySelectorAll('.tab[data-page]').forEach(b=>b.onclick=()=>setPage(b.dataset.page));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>setPage(b.dataset.goto));
 function initFirebase(){if(firebaseConfig.apiKey.startsWith('ضع_')){ $('authError').textContent='يلزم إعداد Firebase أولاً. راجع ملف دليل_التشغيل.txt المرفق.';return false;}firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(u=>{user=u;if(u)startApp();else showLogin();});return true}
 function showLogin(){$('loginView').classList.remove('hidden');$('appView').classList.add('hidden')}

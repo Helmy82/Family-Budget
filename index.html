@@ -516,6 +516,10 @@ nav.tabs .tab.add-tab:active i{transform:scale(1.25) rotate(90deg)}
 nav.tabs .tab.add-tab.open i{transform:translateY(-15px) scale(1.55)!important;box-shadow:0 8px 14px #0004,0 0 0 3px #fff,0 0 0 5px #1c8f2c88!important}
 nav.tabs .tab.add-tab.open{color:#1c6f2c!important;font-weight:800!important}
 .grp button{font-size:12px!important;padding:10px 2px!important;white-space:nowrap!important}
+
+/* ===== v38: نفس حركة زر الإضافة (تكبير ورفع) على كل أزرار الشريط ===== */
+nav.tabs .tab[data-page].active:not(:active) i{transform:translateY(-15px) scale(1.55)!important}
+nav.tabs .tab[data-page].active:not(:active){color:#1c6f2c!important;font-weight:800!important}
 </style>
 </head>
 <body>

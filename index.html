@@ -625,18 +625,17 @@ nav.tabs .tab[data-page=invest] i{background:linear-gradient(#ffe27a,#c98a00)!im
  <section id="page-shopping" class="hidden"><div class="section"><div class="section-head"><h2>قائمة المشتريات والملاحظات</h2><span class="pill">لا تؤثر على الأرصدة</span></div><div class="noteform"><input id="shoppingInput" placeholder="اكتب حاجة عايز تشتريها..."><button class="btn" id="addShopping">إضافة</button></div><div class="field" style="margin-top:12px"><label>ملاحظة عامة (اختياري)</label><textarea id="generalNote" rows="3" placeholder="ملاحظات الأسرة..."></textarea><button class="btn secondary small" id="saveNote" style="align-self:flex-start">حفظ الملاحظة</button></div><div id="shoppingList" class="empty">قائمة المشتريات فارغة.</div></div></section>
  <section id="page-settings" class="hidden"><div class="section"><div class="section-head"><h2>إدارة التصنيفات</h2></div><p class="muted">أضف أو عدّل أو احذف التصنيفات، واختر لكل تصنيف أيقونة ولوناً وتصنيفاً رئيسياً. الضغط على اسم التصنيف في الحركات يعرض حركاته وحدها. حذف التصنيف لا يحذف الحركات القديمة.</p><div class="formgrid"><div class="field"><label>نوع التصنيف</label><select id="catType"><option value="expense">مصروفات</option><option value="income">إيرادات</option></select></div><div class="field"><label>اسم التصنيف</label><input id="catName" placeholder="مثال: صيانة المنزل"></div><div class="field"><label>التصنيف الرئيسي (اختياري)</label><select id="catParent"><option value="">بدون تصنيف رئيسي</option></select></div><div class="field"><label>الأيقونة</label><select id="catIcon"><option>📌</option><option>🏠</option><option>🍽️</option><option>🛒</option><option>🚗</option><option>⛽</option><option>🔧</option><option>📚</option><option>💊</option><option>📱</option><option>👕</option><option>🎮</option><option>🎁</option><option>💚</option><option>💼</option><option>💸</option><option>🏆</option><option>💰</option><option>🏥</option><option>✈️</option><option>⚡</option><option>💡</option><option>🐾</option><option>🏋️</option><option>🎨</option></select></div><div class="field"><label>لون التصنيف</label><input id="catColor" type="color" value="#e7f3eb" style="height:43px;padding:4px"></div><div class="field" id="catGroupField"><label>المجموعة</label><select id="catGroup"><option value="a">أساسيات ٧٠٪</option><option value="e">ترفيه ٢٠٪</option><option value="m">طوارئ ١٠٪</option></select></div></div><div class="actions" style="margin-top:9px"><button class="btn" id="addCategory">إضافة تصنيف</button><button class="btn secondary small hidden" id="cancelCategoryEdit">إلغاء التعديل</button></div><div id="categorySettings" style="margin-top:12px"></div></div></section>
  <section id="page-invest" class="hidden"><div class="ivwrap">
+ <div class="section" id="goldRatesPanel" style="margin:0 0 8px;padding:8px 10px">
+  <div class="section-head" style="margin-bottom:5px"><h3 style="margin:0;font-size:14px">أسعار جرام الذهب الحالية</h3><small>ج.م</small></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+   <div class="field" style="margin:0"><label style="font-size:12px;margin-bottom:3px">عيار 24</label><input id="goldRate24" type="number" min="0" step="0.01" inputmode="decimal" placeholder="سعر الجرام" style="height:34px;padding:5px 8px;font-size:14px"></div>
+   <div class="field" style="margin:0"><label style="font-size:12px;margin-bottom:3px">عيار 21</label><input id="goldRate21" type="number" min="0" step="0.01" inputmode="decimal" placeholder="سعر الجرام" style="height:34px;padding:5px 8px;font-size:14px"></div>
+  </div>
+  <div class="actions" style="margin-top:6px"><button class="btn small" id="applyGoldRates" style="padding:6px 12px;font-size:13px">تحديث كل السبائك</button></div>
+  <small class="muted" id="goldRatesNote" style="font-size:11px">يتم تحديث استثمارات عيار 24 و21 فقط. القطع بعيار آخر أو غير محدد تظل دون تغيير.</small>
+ </div>
  <div class="ivhead"><div><small>🔒 خاصة بك أنت فقط</small><h2>استثماراتي</h2></div><button class="ivadd" id="ivAdd">+ إضافة استثمار</button></div>
  <div class="ivhero" id="ivHero"></div>
- <div class="section" id="goldRatesPanel" style="margin:12px 0;padding:14px">
-  <div class="section-head"><h3 style="margin:0">تحديث أسعار جرام الذهب</h3><small>ج.م</small></div>
-  <div class="formgrid">
-   <div class="field"><label>عيار 24</label><input id="goldRate24" type="number" min="0" step="0.01" inputmode="decimal" placeholder="سعر الجرام"></div>
-   <div class="field"><label>عيار 21</label><input id="goldRate21" type="number" min="0" step="0.01" inputmode="decimal" placeholder="سعر الجرام"></div>
-   <div class="field"><label>عيار 18</label><input id="goldRate18" type="number" min="0" step="0.01" inputmode="decimal" placeholder="سعر الجرام"></div>
-  </div>
-  <div class="actions"><button class="btn" id="applyGoldRates">تحديث قيمة كل السبائك</button></div>
-  <small class="muted" id="goldRatesNote">أدخل سعر كل عيار. الاستثمارات القديمة التي لا يوضح اسمها العيار تحتاج تحديده من تعديل الاستثمار قبل التحديث.</small>
- </div>
  <div class="ivchips" id="ivChips"></div>
  <div id="ivList"></div>
  <button class="ivlock" id="ivLock">🔒 قفل وتسجيل الخروج من الحساب الخاص</button>
@@ -873,17 +872,17 @@ $('ivNoPhoto').onclick=()=>setBg('');
 $('ivPhoto').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=720,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);setBg(c.toDataURL('image/jpeg',.62))};im.src=r.result};r.readAsDataURL(fl);e.target.value=''};
 $('ivSave').onclick=async()=>{const t=$('ivType').value,name=$('ivName').value.trim();let cost,value,extra={buyPrice:null,curPrice:null};if(t==='gold'){const q=parseFloat($('ivQty').value),b=parseFloat($('ivBuyP').value),c=parseFloat($('ivCurP').value);if(!name||!(q>0)||!(b>0)||![18,21,24].includes(Number($('ivKarat').value))){toast('اكتب الاسم والوزن وسعر الشراء وحدد العيار');return}const cp=isNaN(c)?b:c;cost=q*b;value=q*cp;extra={buyPrice:b,curPrice:cp,karat:Number($('ivKarat').value)}}else{cost=parseFloat($('ivCost').value);if(!name||isNaN(cost)||cost<0){toast('اكتب الاسم والمبلغ المستثمر');return}const vv=$('ivVal').value;value=vv===''?cost:parseFloat(vv)}const d={type:t,name,cost,value,qty:parseFloat($('ivQty').value)||0,ret:t==='reit'?(parseFloat($('ivRet').value)||0):0,...extra,date:iso,notes:$('ivNotes').value.trim(),bg,updatedAt:Date.now()};try{const c=pDb.collection('families').doc(pUser.uid).collection('investments');if(editId)await c.doc(editId).update(d);else await c.add({...d,createdAt:Date.now()});closeInvSheet();toast('تم حفظ الاستثمار')}catch(e){toast('تعذر الحفظ (الصورة كبيرة؟)')}};
 async function applyGoldRates(){
- const rates={24:Number($('goldRate24').value),21:Number($('goldRate21').value),18:Number($('goldRate18').value)};
- if(Object.values(rates).some(v=>!(v>0))){toast('أدخل أسعار العيارات 24 و21 و18');return}
+ const rates={24:Number($('goldRate24').value),21:Number($('goldRate21').value)};
+ if(Object.values(rates).some(v=>!(v>0))){toast('أدخل سعرَي الجرام لعيار 24 و21');return}
  const gold=invs.filter(i=>i.type==='gold'&&Number(i.qty)>0);
- const unknown=gold.filter(i=>![18,21,24].includes(goldKarat(i)));
- if(unknown.length){toast('حدد عيار '+unknown.length+' استثمار قديم من زر التعديل أولاً');return}
- if(!gold.length){toast('لا توجد سبائك ذهب مسجلة للتحديث');return}
+ const eligible=gold.filter(i=>[21,24].includes(goldKarat(i)));
+ const skipped=gold.length-eligible.length;
+ if(!eligible.length){toast('لا توجد سبائك محددة العيار 24 أو 21 للتحديث');return}
  const btn=$('applyGoldRates');btn.disabled=true;btn.textContent='جارٍ تحديث السبائك...';
  try{
   const fam=pDb.collection('families').doc(pUser.uid),col=fam.collection('investments');
   let batch=pDb.batch(),count=0;
-  for(const item of gold){
+  for(const item of eligible){
    const karat=goldKarat(item),price=rates[karat],qty=Number(item.qty);
    batch.update(col.doc(item.id),{karat,curPrice:price,value:qty*price,updatedAt:Date.now()});
    count++;
@@ -891,9 +890,9 @@ async function applyGoldRates(){
   }
   if(count%450)await batch.commit();
   await fam.collection('settings').doc('goldPrices').set({...rates,updatedAt:Date.now()},{merge:true});
-  toast('تم تحديث أسعار '+count+' استثمار ذهب');
+  toast('تم تحديث '+count+' استثمار ذهب'+(skipped?'، وتم ترك '+skipped+' من العيارات الأخرى دون تغيير':''));
  }catch(e){console.error(e);toast('تعذر تحديث أسعار الذهب، حاول مرة أخرى')}
- finally{btn.disabled=false;btn.textContent='تحديث قيمة كل السبائك'}
+ finally{btn.disabled=false;btn.textContent='تحديث كل السبائك'}
 }
 $('applyGoldRates').onclick=applyGoldRates;
 window.__inv={set(a,u){invs=a;pUser=u||pUser;renderInv()},openPriv};
